@@ -1,0 +1,92 @@
+{
+  "tool": "motionxray",
+  "version": "0.1.0",
+  "target": "Built-in sample — Aurora Studio landing (after reduced-motion fix)",
+  "generatedAt": "2026-12-31T01:18:39.015Z",
+  "page": {
+    "url": "fixture://aurora-studio/after",
+    "title": "Aurora Studio — reduced-motion fix applied"
+  },
+  "viewport": {
+    "id": "1280x800",
+    "width": 1280,
+    "height": 800
+  },
+  "devicePixelRatio": 1,
+  "reducedMotion": {
+    "emulated": true,
+    "matches": true
+  },
+  "summary": {
+    "traces": 0,
+    "failedTraces": 0,
+    "warnedTraces": 0,
+    "passedTraces": 0,
+    "score": 100,
+    "verdict": "pass",
+    "byCriterion": {
+      "reduced-motion": {
+        "fail": 0,
+        "warn": 0,
+        "pass": 0,
+        "na": 0
+      },
+      "2.3.3": {
+        "fail": 0,
+        "warn": 0,
+        "pass": 0,
+        "na": 0
+      },
+      "2.2.2": {
+        "fail": 0,
+        "warn": 0,
+        "pass": 0,
+        "na": 0
+      }
+    },
+    "issues": 0,
+    "failures": 0,
+    "warnings": 0,
+    "staticVerdict": "pass",
+    "staticUngatedAnimations": 0
+  },
+  "traces": [],
+  "issues": [],
+  "staticScan": {
+    "keyframes": 0,
+    "ungatedAnimations": 0,
+    "reduceBlocks": 0,
+    "verdict": "pass",
+    "sheetsRead": 1,
+    "sheetsSkipped": 0
+  },
+  "stats": {
+    "elementsScanned": 48,
+    "animationsSeen": 8,
+    "rafCallbacks": 0,
+    "rafPerSec": 0,
+    "scrollSteps": 2,
+    "hoverCandidates": 12,
+    "clickCandidates": 1,
+    "videos": 1,
+    "gifs": 0,
+    "marquees": 0,
+    "svgAnimations": 0,
+    "durationMs": 11102,
+    "jsQueriesReducedMotion": true,
+    "pauseControl": false
+  },
+  "baseline": null,
+  "warnings": [],
+  "meta": {
+    "schema": 1,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "phases": [
+      "load",
+      "scroll",
+      "hover",
+      "click",
+      "media"
+    ]
+  }
+}

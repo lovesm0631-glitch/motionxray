@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurora Studio — Motion X-Ray demo fixture (static CSS passes, runtime fails)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <header class="site-head">
+    <a class="logo" href="#top">Aurora Studio</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#motion">Showreel</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn" type="button" id="start-btn">Start a project</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Design studio · demo fixture</p>
+        <h1>Light that moves, brand that stays.</h1>
+        <p class="lead">This sample page passes a static CSS motion checker: the stylesheet declares no <code>@keyframes</code> and no CSS animations. Every motion below is produced by JavaScript.</p>
+        <button class="btn btn-lg" type="button" id="hero-cta">See the work</button>
+        <button class="btn btn-ghost btn-lg" type="button" id="hero-cta-2">Book a call</button>
+      </div>
+      <div class="hero-art" id="hero-art" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="orbit-badge" id="orbit-badge">★</div>
+      </div>
+    </section>
+
+    <section class="block" id="work">
+      <h2 class="reveal">Selected work</h2>
+      <p class="sub reveal">Three projects. Hover a card — the zoom is a Web Animations API call, not a CSS transition.</p>
+      <div class="cards">
+        <article class="card" id="card-1" tabindex="0"><div class="thumb t1"></div><h3>Northwind Coffee</h3><p>Packaging &amp; web</p></article>
+        <article class="card" id="card-2" tabindex="0"><div class="thumb t2"></div><h3>Halcyon Clinic</h3><p>Wayfinding system</p></article>
+        <article class="card" id="card-3" tabindex="0"><div class="thumb t3"></div><h3>Mono Bank</h3><p>Brand refresh</p></article>
+      </div>
+    </section>
+
+    <section class="block" id="motion">
+      <h2 class="reveal">Showreel</h2>
+      <div class="media-row">
+        <video id="reel" width="320" height="180" autoplay muted loop playsinline src="assets/reel.webm" aria-label="Studio showreel, loops forever"></video>
+        <img id="pulse" src="assets/pulse.gif" width="96" height="96" alt="Pulsing mark">
+        <div class="note">
+          <p>The reel autoplays in a loop and the GIF loops on its own. Neither checks <code>prefers-reduced-motion</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <h2 class="reveal">Questions</h2>
+      <button class="acc" type="button" id="faq-toggle" aria-expanded="false" aria-controls="faq-panel">What is Aurora Studio?</button>
+      <div class="acc-panel" id="faq-panel" hidden>
+        <p>A fictional studio used as the Motion X-Ray demo fixture. The panel slides in with the Web Animations API when you press the question.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>© Aurora Studio (demo fixture) · <a href="#top">Back to top</a></p>
+  </footer>
+  <script src="motion.js"></script>
+</body>
+</html>

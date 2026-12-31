@@ -1,0 +1,46 @@
+# Example workflow: run Motion X-Ray on a preview deployment for every pull request.
+# It posts the Markdown report as a PR comment, uploads the report directory (JSON, HTML,
+# filmstrip, traces/ evidence) and fails the job on NEW reduced-motion motion since the baseline.
+name: motion-xray
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  motion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start the preview (replace with your own preview URL)
+        run: |
+          echo "PREVIEW_URL=${{ secrets.PREVIEW_URL || 'http://localhost:3000' }}" >> "$GITHUB_ENV"
+
+      - name: Motion X-Ray
+        uses: lovesm0631-glitch/motionxray@main
+        with:
+          url: ${{ env.PREVIEW_URL }}
+          out: motionxray-out
+          phases: load,scroll,hover,click,media
+          viewport: 1280x800
+          baseline: motionxray-baseline.json
+          save-baseline: motionxray-baseline.json
+          fail-on: new
+          language: ko
+          comment: 'true'
+
+      # The action uploads motionxray-out as the "motionxray-report" artifact itself.
+      # Keep a baseline file in the repository (or a cache) to gate only new motion:
+      #   npx --yes github:lovesm0631-glitch/motionxray <url> --save-baseline motionxray-baseline.json
+      - name: Upload baseline snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motionxray-baseline
+          path: motionxray-baseline.json
+          if-no-files-found: ignore

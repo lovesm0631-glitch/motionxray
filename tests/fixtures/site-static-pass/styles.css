@@ -1,0 +1,44 @@
+/* Aurora Studio demo fixture — static CSS motion scan: PASS.
+   No @keyframes, no `animation:` declarations, no prefers-reduced-motion bypass in CSS.
+   Every actual motion in this page is produced by motion.js (rAF, WAAPI, scroll, media). */
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; color: #1b1a1f; background: #f6f5f9; line-height: 1.55; }
+a { color: #0f766e; }
+.site-head { display: flex; align-items: center; gap: 18px; padding: 16px 32px; background: #fff; border-bottom: 1px solid #e2e0e8; }
+.logo { font-weight: 800; font-size: 18px; text-decoration: none; color: #1b1a1f; }
+.site-head nav { display: flex; gap: 14px; margin-left: 12px; flex: 1; }
+.site-head nav a { text-decoration: none; font-weight: 600; color: #4b4a52; padding: 6px 8px; border-radius: 8px; transition: background-color .18s ease, color .18s ease; }
+.site-head nav a:hover { background: #e6f4f2; color: #0f766e; }
+.btn { border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 14px; background: #0f766e; color: #fff; cursor: pointer; transition: background-color .2s ease; }
+.btn:hover { background: #115e59; }
+.btn-lg { padding: 13px 20px; font-size: 15px; }
+.btn-ghost { background: #fff; color: #0f766e; border: 1px solid #0f766e; }
+.btn-ghost:hover { background: #e6f4f2; }
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; padding: 72px 32px 56px; max-width: 1180px; margin: 0 auto; }
+.kicker { color: #0f766e; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: 12px; }
+h1 { font-size: 46px; line-height: 1.08; letter-spacing: -.03em; margin: 8px 0 14px; }
+.lead { color: #4b4a52; font-size: 17px; margin: 0 0 22px; }
+.hero-art { position: relative; height: 340px; border-radius: 24px; background: linear-gradient(140deg, #0f766e, #3b82f6); overflow: hidden; }
+.orb { position: absolute; inset: 40px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fde68a, rgba(253, 230, 138, 0) 65%); }
+.orbit-badge { position: absolute; right: 26px; top: 26px; width: 64px; height: 64px; border-radius: 50%; background: #fde68a; color: #0f766e; display: grid; place-items: center; font-size: 28px; }
+.block { max-width: 1180px; margin: 0 auto; padding: 44px 32px; }
+.block h2 { font-size: 30px; letter-spacing: -.02em; margin: 0 0 6px; }
+.sub { color: #6c6b75; margin: 0 0 22px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: #fff; border: 1px solid #e2e0e8; border-radius: 16px; padding: 14px; cursor: pointer; }
+.card h3 { margin: 12px 0 2px; font-size: 17px; }
+.card p { margin: 0; color: #6c6b75; font-size: 14px; }
+.thumb { height: 150px; border-radius: 12px; }
+.t1 { background: linear-gradient(135deg, #0f766e, #99f6e4); }
+.t2 { background: linear-gradient(135deg, #3b82f6, #bfdbfe); }
+.t3 { background: linear-gradient(135deg, #b45309, #fde68a); }
+.media-row { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.media-row video { border-radius: 14px; background: #111; }
+.media-row img { border-radius: 16px; }
+.note { max-width: 380px; color: #4b4a52; }
+.acc { width: 100%; text-align: left; padding: 16px; font-size: 16px; font-weight: 700; background: #fff; border: 1px solid #e2e0e8; border-radius: 12px; cursor: pointer; transition: background-color .15s ease; }
+.acc:hover { background: #f3f2f7; }
+.acc-panel { padding: 14px 16px; background: #fff; border: 1px solid #e2e0e8; border-top: 0; border-radius: 0 0 12px 12px; }
+.site-foot { padding: 28px 32px 44px; text-align: center; color: #6c6b75; font-size: 13px; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; padding: 40px 20px; } .cards { grid-template-columns: 1fr; } h1 { font-size: 34px; } .site-head { flex-wrap: wrap; padding: 12px 18px; } }

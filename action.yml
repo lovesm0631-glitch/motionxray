@@ -1,0 +1,114 @@
+name: 'Motion X-Ray'
+description: 'Open a page in real Chromium with prefers-reduced-motion: reduce, drive load, scroll, hover, click and media, and catch every CSS / Web Animations / JS rAF / parallax / autoplay motion that still runs — with before/diff/after evidence, WCAG 2.2.2 & 2.3.3 verdicts, Markdown PR comment and baseline diff.'
+branding:
+  icon: 'activity'
+  color: 'green'
+
+inputs:
+  url:
+    description: 'Target URL (or a local file/directory served by the action) to audit'
+    required: true
+  out:
+    description: 'Output directory'
+    required: false
+    default: 'motionxray-out'
+  phases:
+    description: 'Comma-separated phases: load,scroll,hover,click,media (use "load,scroll" to skip hover/click)'
+    required: false
+    default: 'load,scroll,hover,click,media'
+  viewport:
+    description: 'Viewport WxH, e.g. 1280x800 or 390x844'
+    required: false
+    default: '1280x800'
+  max-traces:
+    description: 'Maximum motion traces to report'
+    required: false
+    default: '40'
+  baseline:
+    description: 'Path to a previous motionxray.json (new / fixed / unchanged diff)'
+    required: false
+    default: ''
+  save-baseline:
+    description: 'Also write this run report as a baseline file (e.g. motionxray-baseline.json)'
+    required: false
+    default: ''
+  fail-on:
+    description: 'CI gate: any | critical (2.2.2 / 2.3.3) | new (needs baseline) | none'
+    required: false
+    default: 'any'
+  language:
+    description: 'Report language: en | ko'
+    required: false
+    default: 'en'
+  comment:
+    description: 'Post the Markdown report as a pull request comment (needs pull-requests: write)'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - name: Install Chromium for Playwright
+      shell: bash
+      run: npx --yes playwright@1.66.1 install chromium
+    - name: Install Motion X-Ray
+      shell: bash
+      run: npm install --no-save github:lovesm0631-glitch/motionxray
+    - name: Run Motion X-Ray
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_OUT: ${{ inputs.out }}
+        INPUT_PHASES: ${{ inputs.phases }}
+        INPUT_VIEWPORT: ${{ inputs.viewport }}
+        INPUT_MAX_TRACES: ${{ inputs.max-traces }}
+        INPUT_BASELINE: ${{ inputs.baseline }}
+        INPUT_SAVE_BASELINE: ${{ inputs.save-baseline }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_LANGUAGE: ${{ inputs.language }}
+      run: |
+        set +e
+        ARGS=("$INPUT_URL" --out "$INPUT_OUT" --phases "$INPUT_PHASES" --viewport "$INPUT_VIEWPORT" --max-traces "$INPUT_MAX_TRACES" --fail-on "$INPUT_FAIL_ON" --lang "$INPUT_LANGUAGE")
+        if [ -n "$INPUT_BASELINE" ]; then ARGS+=(--baseline "$INPUT_BASELINE"); fi
+        if [ -n "$INPUT_SAVE_BASELINE" ]; then ARGS+=(--save-baseline "$INPUT_SAVE_BASELINE"); fi
+        ./node_modules/.bin/motionxray "${ARGS[@]}"
+        CODE=$?
+        echo "$CODE" > "$RUNNER_TEMP/motionxray-exit"
+        echo "Motion X-Ray exit code: $CODE"
+        exit 0
+    - name: Write job summary
+      if: always()
+      shell: bash
+      run: |
+        if [ -f "${{ inputs.out }}/motionxray.md" ]; then
+          cat "${{ inputs.out }}/motionxray.md" >> "$GITHUB_STEP_SUMMARY"
+        fi
+    - name: Comment on pull request
+      if: always() && inputs.comment == 'true' && github.event_name == 'pull_request' && github.event.pull_request.number != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        OUT_DIR: ${{ inputs.out }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: |
+        if [ -f "$OUT_DIR/motionxray.md" ]; then
+          { echo '<!-- motionxray-report -->'; cat "$OUT_DIR/motionxray.md"; } > "$RUNNER_TEMP/motionxray-comment.md"
+          gh pr comment "$PR_NUMBER" --body-file "$RUNNER_TEMP/motionxray-comment.md"
+        fi
+    - name: Upload Motion X-Ray report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: motionxray-report
+        path: ${{ inputs.out }}
+        if-no-files-found: ignore
+    - name: Apply Motion X-Ray gate result
+      if: always()
+      shell: bash
+      run: |
+        if [ -f "$RUNNER_TEMP/motionxray-exit" ]; then exit "$(cat "$RUNNER_TEMP/motionxray-exit")"; fi
+        exit 1

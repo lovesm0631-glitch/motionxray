@@ -1,0 +1,63 @@
+{
+  "name": "motionxray",
+  "version": "0.1.0",
+  "description": "Motion X-Ray — open your page in a real Chromium browser with prefers-reduced-motion: reduce, drive load, scroll, hover, click and media, and catch every CSS / Web Animations / JS / parallax / autoplay motion that still runs, with before/diff/after evidence. WCAG 2.2.2, 2.3.3 and baseline diff. Before you ship, X-ray motion.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "accessibility",
+    "wcag",
+    "prefers-reduced-motion",
+    "reduced-motion",
+    "animation",
+    "motion",
+    "parallax",
+    "playwright",
+    "cli",
+    "github-action",
+    "developer-tools",
+    "a11y"
+  ],
+  "homepage": "https://motionxray.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lovesm0631-glitch/motionxray.git"
+  },
+  "bin": {
+    "motionxray": "./lib/cli/index.js"
+  },
+  "main": "./lib/core/index.js",
+  "exports": {
+    ".": "./lib/core/index.js"
+  },
+  "files": [
+    "lib",
+    "LICENSE",
+    "README.md",
+    "README.ko.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "prepare": "node scripts/build-lib.mjs",
+    "build": "node build.mjs",
+    "sample": "node scripts/make-sample.mjs",
+    "test": "node build.mjs && node --test tests/unit.test.mjs && node --test tests/seo.test.mjs && node --test tests/license.test.mjs",
+    "test:cli": "node --test tests/cli.test.mjs",
+    "serve": "node tests/dev-server.mjs",
+    "e2e": "bash tests/run-local.sh tests/e2e.py",
+    "images": "python3 tools/make-og.py",
+    "test:all": "npm test && npm run test:cli",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1",
+    "pngjs": "7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "esbuild": "0.24.2",
+    "typescript": "5.7.2"
+  }
+}
